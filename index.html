@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Overtime Calculator</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <style>
+    body {
+      font-family: system-ui, sans-serif;
+      background: #f6f7fb;
+      padding: 40px;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+    .app {
+      max-width: 420px;
+      margin: auto;
+      padding: 20px;
+      background: #fff;
+      border-radius: 10px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    }
+    h2 { text-align: center; }
+    label { display: block; margin-top: 15px; font-weight: 500; }
+    input {
+      width: 100%;
+      padding: 10px;
+      margin-top: 5px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+    }
+    button {
+      margin-top: 20px;
+      width: 100%;
+      padding: 12px;
+      background: #2b6ef6;
+      border: none;
+      border-radius: 8px;
+      color: white;
+      font-size: 16px;
+      cursor: pointer;
+    }
+    button:hover { background: #1e52c7; }
+    .result {
+      margin-top: 20px;
+      font-size: 18px;
+      text-align: center;
+      color: #333;
+      font-weight: bold;
+    }
+    footer {
+      margin-top: auto;
+      text-align: right;
+      font-style: italic;
+      padding: 10px 20px;
+      color: #555;
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <h2>BRC Overtime Calculator</h2>
+
+    <label>Basic Salary (₦)</label>
+    <input type="number" id="salary" placeholder="Enter basic salary">
+
+    <label>Workdays</label>
+    <input type="number" id="days" placeholder="Enter workdays">
+
+    <label>Overtime Days</label>
+    <input type="number" id="otdays" placeholder="Enter overtime days">
+
+    <button onclick="calculateOvertime()">Calculate</button>
+
+    <div class="result" id="result"></div>
+  </div>
+
+  <footer>
+    by AY
+  </footer>
+
+  <script>
+    function calculateOvertime() {
+      const salary = parseFloat(document.getElementById('salary').value);
+      const days = parseInt(document.getElementById('days').value);
+      const otdays = parseInt(document.getElementById('otdays').value);
+
+      if (isNaN(salary) || isNaN(days) || isNaN(otdays) || days <= 0 || otdays < 0) {
+        document.getElementById('result').innerText = "⚠ Please enter valid numbers.";
+        return;
+      }
+
+      const perOvertime = (salary / days) * 2;
+      const totalOvertime = perOvertime * otdays;
+
+      document.getElementById('result').innerHTML = `
+        Overtime Rate (per day): ₦${perOvertime.toFixed(2)} <br>
+        Total Overtime Pay (${otdays} days): ₦${totalOvertime.toFixed(2)}
+      `;
+    }
+  </script>
+</body>
+</html>
